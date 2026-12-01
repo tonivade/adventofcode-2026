@@ -63,8 +63,8 @@ class Day${next_day} {
 
   void main() throws IOException {
     var input = Files.readString(Paths.get("input/day${next_day}.txt"));
-    IO.println("Day${next_day} part1: " + part1(input));
-    IO.println("Day${next_day} part2: " + part2(input));
+    IO.println("Day${next_day} part1: " + AOC.timed(() -> part1(input)));
+    IO.println("Day${next_day} part2: " + AOC.timed(() -> part2(input)));
   }
 }
 EOF

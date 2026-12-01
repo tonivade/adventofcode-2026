@@ -6,7 +6,6 @@ import static java.util.Comparator.comparing;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
@@ -38,7 +37,7 @@ class Day1 {
 
   void main() throws IOException {
     var input = Files.readString(Paths.get("input/day1.txt"));
-    IO.println("Day1 part1: " + part1(input));
-    IO.println("Day1 part2: " + part2(input));
+    IO.println("Day1 part1: " + AOC.timed(() -> part1(input)));
+    IO.println("Day1 part2: " + AOC.timed(() -> part2(input)));
   }
 }

@@ -6,6 +6,12 @@
     - part1: 109.481847 ms
     - part2: 5.557593 ms
 
+### Java solutions
+
+- Day 01:
+    - part1: 106.46142 ms
+    - part2: 2.374967 ms
+
 ### Mal solutions
 
 I completed the exercises using MAL (Make a Lisp) language as described in the [mal project](https://github.com/kanaka/mal), using my own [implementation](https://github.com/tonivade/mal/tree/impl/java25/impls/java25)
