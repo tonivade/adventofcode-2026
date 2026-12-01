@@ -8,8 +8,33 @@
 
 (defn parse [file]
     (let* (xs (lines file))
-        (sort-list-by (fn* [a b] (>= (second a) (second b))) (seq (group-by-map-reduce identity (fn* [x] 1) + xs)))
+        (->>
+            (group-by-map-reduce identity (fn* [x] 1) + xs)
+            (seq)
+            (sort-list-by (fn* [a b] (>= (second a) (second b))))
+            (map first)
+            (map Integer.parseInt/1)
+        )
     )
 )
 
-(println (timed! (mul (map Integer.parseInt/1 (take 3 (map first (parse input)))))))
+(println 
+    (timed! 
+        (->>
+            (parse input)
+            (take 3)
+            (mul)
+        )
+    )
+)
+
+(println 
+    (timed! 
+        (->>
+            (parse input)
+            (reverse)
+            (take 3)
+            (mul)
+        )
+    )
+)
