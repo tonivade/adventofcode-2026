@@ -266,19 +266,23 @@
     )
 )
 
-(defn group-by-map [func mapper xs]
+(defn group-by-map-reduce [func mapper merge xs]
     (reduce
         (fn* [acc item]
             (let* [k (str (func item))]
                 (if (contains? acc k)
-                    (assoc acc k (cons (mapper item) (get acc k)))
-                    (assoc acc k (list (mapper item)))
+                    (assoc acc k (merge (mapper item) (get acc k)))
+                    (assoc acc k (mapper item))
                 )
             )
         )
         {}
         xs
     )
+)
+
+(defn group-by-map [func mapper xs]
+    (group-by-map-reduce func list concat xs)
 )
 
 (defn group-by [func xs]

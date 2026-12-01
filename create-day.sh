@@ -48,17 +48,17 @@ EOF
 cat << EOF > "mal/day${next_day}.mal"
 ; https://adventofcode.com/${year}/day/${next_day}
 
-(import java.lang.String lines)
-
 (load-file "mal/aoc.mal")
 
 (def! input (get-input ${next_day}))
 
 (defn parse [file]
-    (let* (input (lines file))
-        input
+    (let* (xs (lines file))
+        xs
     )
 )
+
+(println (timed! (parse input)))
 EOF
 
 ./download-day.sh $next_day
