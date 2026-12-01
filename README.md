@@ -1,0 +1,15 @@
+## Advent of code solutions for 2026
+
+### Scala solutions
+
+- Day 01:
+    - part1: 109.481847 ms
+    - part2: 5.557593 ms
+
+### Mal solutions
+
+I completed the exercises using MAL (Make a Lisp) language as described in the [mal project](https://github.com/kanaka/mal), using my own [implementation](https://github.com/tonivade/mal/tree/impl/java25/impls/java25)
+
+- Day 01:
+    - part1: 70 ms
+    - part2: 77 ms
