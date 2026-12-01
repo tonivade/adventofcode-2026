@@ -13,8 +13,15 @@ object Day1:
       .take(3)
       .map(_._1)
       .map(_.toInt)
-      .foldLeft(1)((a, b) => a * b)
-  def part2(input: String): Int = ???
+      .foldLeft(1)(_ * _)
+  def part2(input: String): Int =
+    input.split("\n").groupMapReduce(identity)(_ => 1)(_ + _)
+      .toList
+      .sortBy(_._2)
+      .take(3)
+      .map(_._1)
+      .map(_.toInt)
+      .foldLeft(1)(_ * _)
 
 @main def main: Unit =
   val input = Source.fromFile("input/day1.txt").getLines().mkString("\n")
