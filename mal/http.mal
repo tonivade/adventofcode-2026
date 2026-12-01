@@ -1,0 +1,47 @@
+;; simple http client
+
+(import java.net.http.HttpRequest newBuilder)
+(import java.net.http.HttpClient newBuilder)
+(import java.net.http.HttpResponse$BodyHandlers ofString)
+(import java.time.Duration ofSeconds 1)
+(import java.net.URI create 1)
+(import java.nio.file.Files writeString 3)
+
+(defn new-client []
+    (->
+        (HttpClient.newBuilder)
+        (.version "HTTP_1_1")
+        (.followRedirects "NORMAL")
+        (.connectTimeout (Duration.ofSeconds/1 10))
+        (.build)
+    )
+)
+
+(defn set-headers [builder headers]
+    (if (empty? headers)
+        builder
+        (let* [key (first (keys headers)) value (get headers key)]
+            (do 
+                (.setHeader builder key value)
+                (set-headers builder (dissoc headers key))
+            )
+        )
+    )
+)
+
+(defn new-request [uri headers]
+    (->
+        (HttpRequest.newBuilder)
+        (.GET)
+        (.uri (URI.create/1 uri))
+        (.timeout (Duration.ofSeconds/1 10))
+        (set-headers headers)
+        (.build)
+    )
+)
+
+(defn http-get [uri headers]
+    (let* [client (new-client) request (new-request uri headers)]
+        (.send client request (HttpResponse$BodyHandlers.ofString))
+    )
+)

@@ -1,0 +1,13 @@
+; https://adventofcode.com/2026/day/1
+
+(import java.lang.String lines)
+
+(load-file "mal/aoc.mal")
+
+(def! input (get-input 1))
+
+(defn parse [file]
+    (let* (input (lines file))
+        input
+    )
+)

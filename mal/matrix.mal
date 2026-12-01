@@ -1,0 +1,59 @@
+;; utility methods to work with matrixes
+
+(import java.lang.Integer parseInt 1)
+
+(defn right [point] (list (incr (first point)) (second point)))
+(defn left [point] (list (decr (first point)) (second point)))
+(defn up [point] (list (first point) (incr (second point))))
+(defn down [point] (list (first point) (decr (second point))))
+(defn right-up [point] (list (incr (first point)) (incr (second point))))
+(defn right-down [point] (list (incr (first point)) (decr (second point))))
+(defn left-up [point] (list (decr (first point)) (incr (second point))))
+(defn left-down [point] (list (decr (first point)) (decr (second point))))
+
+(defn adjacent [point]
+    (map to-key
+        (list
+            (right point)
+            (left point)
+            (up point)
+            (down point)
+            (right-up point)
+            (right-down point)
+            (left-up point)
+            (left-down point)
+        )
+    )
+)
+
+(defn to-pair [k] (map Integer.parseInt/1 (split (str k) ",")))
+(defn to-key [p] (str (first p) "," (second p)))
+
+(defn parse-matrix [input]
+    (->>
+        input
+        (lines)
+        (map seq)
+        (map zip-with-index)
+        (zip-with-index)
+        (mapcat
+            (fn* [row]
+                (map
+                    (fn* [cell]
+                        (list (to-key (list (second cell) (second row))) (first cell))
+                    )
+                    (first row)
+                )
+            )
+        )
+        (list-to-map)
+    )
+)
+
+(defn parse-points [input]
+    (->>
+        input
+        (lines)
+        (map (fn* [line] (map Integer.parseInt/1 (split line ","))))
+    )
+)
