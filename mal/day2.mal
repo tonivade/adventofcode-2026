@@ -1,0 +1,13 @@
+; https://adventofcode.com/2026/day/2
+
+(load-file "mal/aoc.mal")
+
+(def! input (get-input 2))
+
+(defn parse [file]
+    (let* (xs (lines file))
+        xs
+    )
+)
+
+(println (timed! (parse input)))

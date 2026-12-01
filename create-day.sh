@@ -5,7 +5,7 @@ source .env
 
 next_day="${1?required day}"
 
-mkdir -p src/{main,test}/scala
+mkdir -p src/{main,test}/{scala,java}
 mkdir -p mal
 
 cat << EOF > "src/main/scala/Day${next_day}.scala"
@@ -43,6 +43,30 @@ class Day${next_day}Suite extends munit.FunSuite:
   test("Day${next_day} part2".ignore):
     assertEquals(part2(input), 1)
 
+EOF
+
+cat << EOF > "src/main/java/Day${next_day}.java"
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+// https://adventofcode.com/${year}/day/${next_day}
+class Day${next_day} {
+  
+  int part1(String input) {
+    throw new RuntimeException("not implemented");
+  }
+
+  int part2(String input) {
+    throw new RuntimeException("not implemented");
+  }
+
+  void main() throws IOException {
+    var input = Files.readString(Paths.get("input/day${next_day}.txt"));
+    IO.println("Day${next_day} part1: " + part1(input));
+    IO.println("Day${next_day} part2: " + part2(input));
+  }
+}
 EOF
 
 cat << EOF > "mal/day${next_day}.mal"
