@@ -21,23 +21,27 @@ object Day2:
       search1(waypoints, result._1, result._2, 0)
 
   @tailrec
-  def search2(waypoints: String, program: Map[Char, Int], steps: Int, skip: Int): Int =
+  def search2(waypoints: String, program: Map[Char, Int], steps: Int = 0): Int =
     if (program.isEmpty)
       steps
     else
-      val (letter, maxSteps) = program.keys.map(k => (k, search1(waypoints, s"$k", 0, skip))).maxBy(_._2)
+      val (letter, distance) = program.keys
+        .map(k => (k, search1(waypoints, s"$k", 0, (steps + 1) % waypoints.size)))
+        .maxBy(_._2)
       val next = program(letter) - 1
       if (next == 0)
-        search2(waypoints, program.removed(letter), steps + maxSteps, (skip + maxSteps) % waypoints.size)
+        search2(waypoints, program.removed(letter), steps + distance
+)
       else
-        search2(waypoints, program.updated(letter, next), steps + maxSteps, (skip + maxSteps) % waypoints.size)
+        search2(waypoints, program.updated(letter, next), steps + distance
+)
 
   def part1(waypoints: String, program: String): Int = 
     search1(waypoints, program, 0, 1)
 
   def part2(waypoints: String, program: String): Int = 
     val freq = program.groupMapReduce(identity)(_ => 1)(_ + _)
-    search2(waypoints, freq, 0, 1)
+    search2(waypoints, freq)
 
 @main def main: Unit =
   val program = Source.fromFile("input/day2.txt").getLines().mkString("\n")
