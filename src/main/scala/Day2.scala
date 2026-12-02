@@ -25,7 +25,7 @@ object Day2:
     if (program.isEmpty)
       steps
     else
-      val (letter, maxSteps) = program.keys.map(k => (k, search1(waypoints, k + "", 0, skip))).maxBy(_._2)
+      val (letter, maxSteps) = program.keys.map(k => (k, search1(waypoints, s"$k", 0, skip))).maxBy(_._2)
       val next = program(letter) - 1
       if (next == 0)
         search2(waypoints, program.removed(letter), steps + maxSteps, (skip + maxSteps) % waypoints.size)
