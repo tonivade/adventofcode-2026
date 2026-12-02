@@ -9,7 +9,7 @@ object Day2:
   @tailrec
   def search1(waypoints: String, program: String, start: Int, skip: Int): Int =
     val result = waypoints.drop(skip).foldLeft((program, start)):
-      case (("", steps), ch) =>
+      case (("", steps), _) =>
         ("", steps)
       case ((current, steps), ch) if current.head == ch => 
         (current.tail, steps + 1)
