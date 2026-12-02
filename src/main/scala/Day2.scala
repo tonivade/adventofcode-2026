@@ -30,11 +30,9 @@ object Day2:
         .maxBy(_._2)
       val next = program(letter) - 1
       if (next == 0)
-        search2(waypoints, program.removed(letter), steps + distance
-)
+        search2(waypoints, program.removed(letter), steps + distance)
       else
-        search2(waypoints, program.updated(letter, next), steps + distance
-)
+        search2(waypoints, program.updated(letter, next), steps + distance)
 
   def part1(waypoints: String, program: String): Int = 
     search1(waypoints, program, 0, 1)
