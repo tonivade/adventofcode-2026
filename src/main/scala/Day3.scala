@@ -21,7 +21,7 @@ object Day3:
       case _ => false
 
   def part1(input: String): Int = 
-    var trees = parseMatrix(input)(identity).filter((_, ch) => ch == '#').keySet
+    val trees = parseMatrix(input)(identity).filter((_, ch) => ch == '#').keySet
     trees.toList.combinations(2).foldLeft(Set.empty[Set[Position]]):
         case (result, List(p0, p1)) => 
           val p2 = Position(p0.x, p1.y)
