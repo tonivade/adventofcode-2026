@@ -7,7 +7,7 @@ import aoc.Position
 
 // https://adventofcode.com/2026/day/3
 object Day3:
-  def distance(p: Position, q: Position): Double = 
+  def distance(p: Position, q: Position): Int = 
     val dx = p.x - q.x
     val dy = p.y - q.y
     dx * dx + dy * dy
@@ -22,17 +22,16 @@ object Day3:
 
   def part1(input: String): Int = 
     var trees = parseMatrix(input)(identity).filter((_, ch) => ch == '#').keySet
-    trees.toList.combinations(2).foldLeft(List.empty[Set[Position]]):
+    trees.toList.combinations(2).foldLeft(Set.empty[Set[Position]]):
         case (result, List(p0, p1)) => 
           val p2 = Position(p0.x, p1.y)
           val p3 = Position(p1.x, p0.y)
           val square = Set(p0, p1, p2, p3)
           if (square.size == 4 
-                && !result.contains(square) 
                 && trees.contains(p2) 
                 && trees.contains(p3) 
                 && isSquare(square))
-            square :: result
+            result + square
           else
             result
       .size
