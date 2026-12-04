@@ -12,8 +12,8 @@ object Day3:
     val dy = p.y - q.y
     dx * dx + dy * dy
 
-  def isSquare(p0: Position, p1: Position, p2: Position, p3: Position): Boolean = 
-    val distances = List(p0, p1, p2, p3).combinations(2).map:
+  def isSquare(points: Set[Position]): Boolean = 
+    val distances = points.toList.combinations(2).map:
         case List(p, q) => distance(p, q)
       .toList.sorted
     distances match
@@ -31,7 +31,7 @@ object Day3:
                 && !result.contains(square) 
                 && trees.contains(p2) 
                 && trees.contains(p3) 
-                && isSquare(p0, p1, p2, p3))
+                && isSquare(square))
             square :: result
           else
             result
