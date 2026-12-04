@@ -35,7 +35,7 @@ object Day3:
   def part1(input: String): Int = 
     val trees = parse(input)
     trees.toList.combinations(2).map:
-        case List(p0, p1) => Set()
+        case List(p0, p1) =>
           val p2 = Position(p0.x, p1.y)
           val p3 = Position(p1.x, p0.y)
           Set(p0, p1, p2, p3)
