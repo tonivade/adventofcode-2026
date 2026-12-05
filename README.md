@@ -11,6 +11,9 @@
 - Day 03:
     - part1: 7094.372259 ms
     - part2: 6927.394089 ms
+- Day 04:
+    - part1: 210.380731 ms
+    - part2: 1513.802567 ms
 
 ### Java solutions
 

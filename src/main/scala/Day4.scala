@@ -24,7 +24,8 @@ object Day4:
       .map(minInstructions)
       .sum
 
-  def part2(input: String): Int = ???
+  def part2(input: String): Int = 
+    minInstructions(input.split("\n").mkString)
 
 @main def main: Unit =
   val input = Source.fromFile("input/day4.txt").getLines().mkString("\n")
