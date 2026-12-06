@@ -12,7 +12,10 @@ object Day5:
         case StarA(num) => x * num
         case SlashA(num) => x / num
         case AtoB(from, to) => 
-          x.toString().map(ch => if(ch == s"$from".charAt(0)) s"$to".charAt(0) else ch).toInt
+          x.toString().map:
+              case ch if(ch == s"$from".charAt(0)) => s"$to".charAt(0)
+              case ch => ch
+            .toInt
         case Oct => (x.toOctalString).toInt
         case Bksp => x / 10
       
