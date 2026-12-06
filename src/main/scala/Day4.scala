@@ -6,8 +6,6 @@ import aoc.timed
 // https://adventofcode.com/2026/day/4
 object Day4:
 
-  val colors = List('r', 'o', 'y', 'g', 'b', 'v')
-
   def minInstructions(barcode: String): Int = 
     (1 to barcode.length).find: k =>
       barcode.zipWithIndex
