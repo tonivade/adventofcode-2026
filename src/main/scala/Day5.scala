@@ -2,12 +2,14 @@ package day5
 
 import scala.io.Source
 import aoc.timed
+import scala.annotation.tailrec
 
 // https://adventofcode.com/2026/day/5
 object Day5:
+  
   enum Button:
     def apply(x: Int): Int =
-      this match
+      val result = this match
         case A(num) => (x * 10) + num
         case StarA(num) => x * num
         case SlashA(num) => x / num
@@ -18,7 +20,10 @@ object Day5:
             .toInt
         case Oct => (x.toOctalString).toInt
         case Bksp => x / 10
-      
+      if (result > 9999)
+        x
+      else
+        result
     case A(num: Int)
     case StarA(num: Int)
     case SlashA(num: Int)
@@ -51,7 +56,7 @@ object Day5:
 
   def part1(input: String): Int = 
     val buttons = parse(input)
-    val one = buttons.map(b => b(0)).distinct
+    val one = buttons.map(_(0)).distinct
     val two = buttons
       .flatMap(b => buttons.map(bb => List(b, bb)))
       .map(solve)
@@ -64,7 +69,27 @@ object Day5:
 
     (one ++ two ++ three).distinct.sum
 
-  def part2(input: String): Int = ???
+  def reachable(buttons: List[Button]): Set[Int] =
+    @tailrec
+    def loop(frontier: Set[Int], visited: Set[Int]): Set[Int] =
+      if frontier.isEmpty then
+        visited
+      else
+        val next =
+          for
+            value <- frontier
+            button <- buttons
+            result = button(value)
+            if !visited.contains(result)
+          yield result
+
+        loop(next, visited ++ next)
+
+    loop(Set(0), Set(0))
+
+  def part2(input: String): Int = 
+    val buttons = parse(input)
+    reachable(buttons).sum
 
 @main def main: Unit =
   val input = Source.fromFile("input/day5.txt").getLines().mkString("\n")

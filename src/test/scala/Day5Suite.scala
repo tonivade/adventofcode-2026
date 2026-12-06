@@ -9,6 +9,6 @@ class Day5Suite extends munit.FunSuite:
   test("Day5 part1"):
     assertEquals(part1(input), 4268)
 
-  test("Day5 part2".ignore):
-    assertEquals(part2(input), 1)
+  test("Day5 part2"):
+    assertEquals(part2(input), 35332647)
 
