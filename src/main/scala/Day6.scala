@@ -94,12 +94,12 @@ object Day6:
       val rotated = transform(Position(p.x - p1.x, p.y - p1.y))
       Position(rotated.x + r1.x, rotated.y + r1.y)
 
-  def part2(input: String, p1: Position, p2: Position, p3: Position, target: Int): Position = 
+  def part2(input: String, r1: Position, r2: Position, r3: Position, target: Int): Position = 
     val graph = parse(input)
 
     val grid = coordinates(graph)
 
-    val transform = orient(grid(1), grid(2), grid(3), p1, p2, p3)
+    val transform = orient(grid(1), grid(2), grid(3), r1, r2, r3)
 
     transform(grid(target))
 
