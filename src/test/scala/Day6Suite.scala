@@ -1,6 +1,7 @@
 package day6
 
 import Day6._
+import aoc.Position
 
 class Day6Suite extends munit.FunSuite:
 
@@ -15,6 +16,6 @@ class Day6Suite extends munit.FunSuite:
   test("Day6 part1"):
     assertEquals(part1(input), 6)
 
-  test("Day6 part2".ignore):
-    assertEquals(part2(input), 1)
+  test("Day6 part2"):
+    assertEquals(part2(input, Position(11, 20), Position(10, 22), Position(12, 20), 7), Position(12, 22))
 
