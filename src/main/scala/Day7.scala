@@ -53,16 +53,13 @@ object Day7:
     def toRow(ids: List[String]): Array[Double] = 
       ids.map(id => coefficients.getOrElse(id, 0).toDouble).toArray :+ result.toDouble
 
-  def translateX(location: Location): Equation =
-    location match
-      case At(id, Position(x, _)) => Equation(Map(id -> 1), x)
-      case From(id, Position(x, _), from) => Equation(Map(id -> 1, from -> -1), x)
-      case Between(id, from, to) => Equation(Map(id -> 2, from -> -1, to -> -1), 0)
+  def translateX(location: Location): Equation = translate(_.x)(location)
+  def translateY(location: Location): Equation = translate(_.y)(location)
 
-  def translateY(location: Location): Equation =
+  def translate(get: Position => Int)(location: Location): Equation =
     location match
-      case At(id, Position(_, y)) => Equation(Map(id -> 1), y)
-      case From(id, Position(_, y), from) => Equation(Map(id -> 1, from -> -1), y)
+      case At(id, position) => Equation(Map(id -> 1), get(position))
+      case From(id, position, from) => Equation(Map(id -> 1, from -> -1), get(position))
       case Between(id, from, to) => Equation(Map(id -> 2, from -> -1, to -> -1), 0)
 
   def addRow(target: Array[Double], source: Array[Double], factor: Double): Unit =
@@ -97,61 +94,36 @@ object Day7:
   def connectedVariables(equations: List[Equation], start: String): Set[String] =
     @tailrec
     def loop(pending: Set[String], visited: Set[String]): Set[String] =
-      if pending.isEmpty then visited
+      if (pending.isEmpty)
+        visited
       else
         val current = pending.head
-        val related =
-          equations
+        val related = equations
             .filter(_.coefficients.contains(current))
             .flatMap(_.coefficients.keys)
             .toSet
 
-        loop(
-          (pending - current) ++ (related -- visited),
-          visited + current
-        )
+        loop((pending - current) ++ (related -- visited), visited + current)
 
     loop(Set(start), Set.empty)
 
-  def calculateX(locations: List[Location]): Int = 
-    val eqX = locations.map(translateX)
-    val relevantX = connectedVariables(eqX, "X")
-    val relevantEquationsX = 
-      eqX.filter(e => e.coefficients.keys.exists(relevantX.contains))
+  def calculate(equations: List[Equation]): Int = 
+    val relevant = connectedVariables(equations, "X")
+    val relevantEquations = 
+      equations.filter(e => e.coefficients.keys.exists(relevant.contains))
     
-    val variablesX = relevantEquationsX.flatMap(_.coefficients.keys).distinct.sorted
-    val matrixX = relevantEquationsX.map(_.toRow(variablesX)).toArray
-    val pivotsX = eliminate(matrixX, variablesX.size)
-    val xColumn = variablesX.indexOf("X")
-    val xRow = pivotsX.find(_._2 == xColumn).get._1
-    val x = matrixX(xRow)(variablesX.size) / matrixX(xRow)(xColumn)
-    x.toInt
-
-  def calculateY(locations: List[Location]): Int = 
-    val eqY = locations.map(translateY)
-    val relevantY = connectedVariables(eqY, "X")
-    val relevantEquationsY = 
-      eqY.filter(e => e.coefficients.keys.exists(relevantY.contains))
-    
-    val variablesY = relevantEquationsY.flatMap(_.coefficients.keys).distinct.sorted
-    val matrixY = relevantEquationsY.map(_.toRow(variablesY)).toArray
-    val pivotsY = eliminate(matrixY, variablesY.size)
-    val xColumn = variablesY.indexOf("X")
-    val xRow = pivotsY.find(_._2 == xColumn).get._1
-    val y = matrixY(xRow)(variablesY.size) / matrixY(xRow)(xColumn)
-    y.toInt
+    val variables = relevantEquations.flatMap(_.coefficients.keys).distinct.sorted
+    val matrix = relevantEquations.map(_.toRow(variables)).toArray
+    val pivots = eliminate(matrix, variables.size)
+    val xColumn = variables.indexOf("X")
+    val xRow = pivots.find(_._2 == xColumn).get._1
+    val result = matrix(xRow)(variables.size) / matrix(xRow)(xColumn)
+    result.toInt
 
   def part2(input: String): Position = 
     val locations = parse(input)
-    val ids = locations.flatMap:
-        case At(id, _) => List(id)
-        case From(id, _, from) => List(id, from)
-        case Between(id, from, to) => List(id, from, to)
-      .distinct.sorted
-
-    val x = calculateX(locations)
-    val y = calculateY(locations)
-
+    val x = calculate(locations.map(translateX))
+    val y = calculate(locations.map(translateY))
     Position(x, y)
 
 @main def main: Unit =
