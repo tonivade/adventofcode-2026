@@ -17,6 +17,3 @@ class Day7Suite extends munit.FunSuite:
   test("Day7 part1"):
     assertEquals(part1(input), Position(10185, 13797))
 
-  test("Day7 part2".ignore):
-    assertEquals(part2(input), 1)
-
