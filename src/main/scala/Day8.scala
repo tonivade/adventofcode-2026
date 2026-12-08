@@ -41,7 +41,7 @@ object Day8:
       high *= 2
     high
   
-  def findLow(n: Long, index: Long, high: Long): Long = 
+  def findStep(n: Long, index: Long, high: Long): Long = 
     var low = 1L
     var current = high
     while low < current do
@@ -65,8 +65,8 @@ object Day8:
         seed((index - 1).toInt)
       else
         val high = findHigh(n, index)
-        val low = findLow(n, index, high)
-        loop(calculatePrevious(n, index, low))
+        val step = findStep(n, index, high)
+        loop(calculatePrevious(n, index, step))
 
     loop(position)
 
