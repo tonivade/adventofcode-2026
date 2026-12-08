@@ -11,6 +11,6 @@ class Day8Suite extends munit.FunSuite:
   test("Day8 part1"):
     assertEquals(part1(input), "dceacbed")
 
-  test("Day8 part2".ignore):
-    assertEquals(part2(input), 1)
+  test("Day8 part2"):
+    assertEquals(part2(input), "edebcaac")
 

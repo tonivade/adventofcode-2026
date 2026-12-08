@@ -8,7 +8,7 @@ import scala.annotation.tailrec
 object Day8:
 
   case class Params(seed: String, start: Int, length: Int):
-    val total = start + length
+    val total = start + length - 1
 
   @tailrec
   def search(output: String, length: Int, step: Int = 1): String =
@@ -25,7 +25,43 @@ object Day8:
     val output = search(params.seed, params.total)
     output.drop(params.start - 1).take(params.length)
 
-  def part2(input: String): Int = ???
+  def charAt(seed: String, position: Long): Char =
+    val n = seed.length.toLong
+
+    @tailrec
+    def loop(index: Long): Char =
+      if index <= n then
+        seed((index - 1).toInt)
+      else
+        var low = 1L
+        var high = 1L
+
+        while n + high * (high + 1) / 2 < index do
+          high *= 2
+
+        while low < high do
+          val mid = (low + high) / 2
+          if n + mid * (mid + 1) / 2 >= index then
+            high = mid
+          else
+            low = mid + 1
+
+        val step = low
+        val blockStart = n + step * (step - 1) / 2 + 1
+        val offset = index - blockStart
+        val previous = 2 * step - 1 - offset
+
+        loop(previous)
+
+    loop(position)
+
+  def part2(input: String): String =
+    val params = parse(input)
+    val start = params.start.toLong + 100000000000000L
+
+    (0 until params.length)
+      .map(i => charAt(params.seed, start + i))
+      .mkString
 
 @main def main: Unit =
   val input = Source.fromFile("input/day8.txt").getLines().mkString("\n")
