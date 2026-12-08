@@ -35,6 +35,27 @@ object Day8:
   def blockEnd(seedLength: Long, step: Long): Long = 
     seedLength + totalBlocks(step)
 
+  def findHigh(n: Long, index: Long): Long =
+    var high = 1L
+    while blockEnd(n, high) < index do
+      high *= 2
+    high
+  
+  def findLow(n: Long, index: Long, high: Long): Long = 
+    var low = 1L
+    var current = high
+    while low < current do
+      val mid = (low + current) / 2
+      if blockEnd(n, mid) >= index then
+        current = mid
+      else
+        low = mid + 1
+    low
+
+  def calculatePrevious(n: Long, index: Long, step: Long): Long =
+    val offset = index - blockStart(n, step)
+    2 * step - 1 - offset
+
   def charAt(seed: String, position: Long): Char =
     val n = seed.length.toLong
 
@@ -43,22 +64,9 @@ object Day8:
       if index <= n then
         seed((index - 1).toInt)
       else
-        var high = 1L
-        while blockEnd(n, high) < index do
-          high *= 2
-
-        var low = 1L
-        while low < high do
-          val mid = (low + high) / 2
-          if blockEnd(n, mid) >= index then
-            high = mid
-          else
-            low = mid + 1
-
-        val step = low
-        val offset = index - blockStart(n, step)
-        val previous = 2 * step - 1 - offset
-        loop(previous)
+        val high = findHigh(n, index)
+        val low = findLow(n, index, high)
+        loop(calculatePrevious(n, index, low))
 
     loop(position)
 
