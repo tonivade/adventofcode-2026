@@ -25,6 +25,7 @@ object Day8:
     val output = search(params.seed, params.total)
     output.drop(params.start - 1).take(params.length)
   
+  // see: https://en.wikipedia.org/wiki/Triangular_number
   def previousBlocks(step: Long): Long = 
     step * (step - 1) / 2
   def totalBlocks(step: Long): Long = 
@@ -42,12 +43,11 @@ object Day8:
       if index <= n then
         seed((index - 1).toInt)
       else
-        var low = 1L
         var high = 1L
-
         while blockEnd(n, high) < index do
           high *= 2
 
+        var low = 1L
         while low < high do
           val mid = (low + high) / 2
           if blockEnd(n, mid) >= index then
@@ -62,13 +62,15 @@ object Day8:
 
     loop(position)
 
+  def password(seed: String, start: Long, length: Int): String = 
+    (0 until length)
+      .map(i => charAt(seed, start + i))
+      .mkString
+
   def part2(input: String): String =
     val params = parse(input)
-    val start = params.start.toLong + 100000000000000L
-
-    (0 until params.length)
-      .map(i => charAt(params.seed, start + i))
-      .mkString
+    val start = params.start.toLong + 100_000_000_000_000L
+    password(params.seed, start, params.length)
 
 @main def main: Unit =
   val input = Source.fromFile("input/day8.txt").getLines().mkString("\n")
