@@ -24,6 +24,15 @@ object Day8:
     val params = parse(input)
     val output = search(params.seed, params.total)
     output.drop(params.start - 1).take(params.length)
+  
+  def previousBlocks(step: Long): Long = 
+    step * (step - 1) / 2
+  def totalBlocks(step: Long): Long = 
+    step * (step + 1) / 2
+  def blockStart(seedLength: Long, step: Long): Long = 
+    seedLength + previousBlocks(step) + 1
+  def blockEnd(seedLength: Long, step: Long): Long = 
+    seedLength + totalBlocks(step)
 
   def charAt(seed: String, position: Long): Char =
     val n = seed.length.toLong
@@ -36,21 +45,19 @@ object Day8:
         var low = 1L
         var high = 1L
 
-        while n + high * (high + 1) / 2 < index do
+        while blockEnd(n, high) < index do
           high *= 2
 
         while low < high do
           val mid = (low + high) / 2
-          if n + mid * (mid + 1) / 2 >= index then
+          if blockEnd(n, mid) >= index then
             high = mid
           else
             low = mid + 1
 
         val step = low
-        val blockStart = n + step * (step - 1) / 2 + 1
-        val offset = index - blockStart
+        val offset = index - blockStart(n, step)
         val previous = 2 * step - 1 - offset
-
         loop(previous)
 
     loop(position)
